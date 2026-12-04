@@ -15,6 +15,9 @@ updates:
   # Backend stack member: Maven (multi-module, root aggregates the exercises)
   - package-ecosystem: "maven"
     directory: "/"
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
     patterns:
       - "*"
     multi-ecosystem-group: "backend"
@@ -22,6 +25,8 @@ updates:
   # Backend stack member: Docker Compose infrastructure
   - package-ecosystem: "docker-compose"
     directory: "/stack"
+    cooldown:
+      default-days: 7
     patterns:
       - "*"
     multi-ecosystem-group: "backend"
@@ -34,7 +39,7 @@ updates:
     labels:
       - "dependencies"
     cooldown:
-      default-days: 5
+      default-days: 7
     groups:
       github-actions:
         applies-to: version-updates
