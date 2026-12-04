@@ -21,9 +21,9 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <spring-boot.version>4.1.2</spring-boot.version>
+        <spring-boot.version>4.2.0</spring-boot.version>
         <kotlin.version>2.4.21</kotlin.version>
-        <zeebe.version>8.10.7</zeebe.version>
+        <zeebe.version>8.10.12</zeebe.version>
         <postgresql.version>42.7.15</postgresql.version>
         <kotlin-logging.version>3.0.5</kotlin-logging.version>
         <mockk.version>1.14.12</mockk.version>
