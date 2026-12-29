@@ -6,7 +6,7 @@ Learn to test BPMN processes with Camunda 8 using Kotlin.
 
 ## 🎯 Your Mission
 
-Implement 6 test methods in `BikeSubscriptionProcessTest.kt` using the completed `NewsletterSubscriptionProcessTest.kt` as reference.
+Implement the test methods in `BikeSubscriptionProcessTest.kt` using the completed `NewsletterSubscriptionProcessTest.kt` as reference.
 
 ## 🚀 Getting Started
 
@@ -22,7 +22,7 @@ cd ../exercises/exercise-1-testing-kotlin
 ../../mvnw test
 ```
 
-You'll see 6 tests failing - your job is to make them pass! ✅
+You'll see every test in `BikeSubscriptionProcessTest` failing - your job is to make them pass! ✅
 
 ## 📝 Test Scenarios to Implement
 
@@ -32,8 +32,6 @@ Each test focuses on a specific process path:
 2. **❌ Not Available** - Bike unavailable, process ends gracefully
 3. **🚫 Cancelation** - User cancels during waiting period
 4. **⏰ Timer - Payment Reminder** - Timeout triggers reminder
-5. **💳 Reminder Then Payment** - Customer pays after reminder
-6. **🔄 Complete Integration** - Full end-to-end flow
 
 ## 🔧 Testing Tools at Your Disposal
 
@@ -68,7 +66,7 @@ verify(exactly = 2) { useCase.method(any()) }
 
 ## ✅ Success Criteria
 
-All 6 tests pass and you understand:
+All tests in `BikeSubscriptionProcessTest` pass and you understand:
 - How to test different process paths
 - Working with timers in tests
 - Message correlation patterns

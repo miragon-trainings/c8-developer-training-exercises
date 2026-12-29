@@ -99,7 +99,7 @@ Kill the app mid-flight and restart - no duplicate emails or counter increments!
 ## 🔧 Tools & Access
 
 - **Backend**: http://localhost:8081
-- **Camunda Operate**: http://localhost:9081 (demo/demo)
+- **Camunda Operate**: http://localhost:8080 (demo/demo)
 - **PostgreSQL**: localhost:5432 (admin/admin)
 
 ## 💡 Hints in the Code
