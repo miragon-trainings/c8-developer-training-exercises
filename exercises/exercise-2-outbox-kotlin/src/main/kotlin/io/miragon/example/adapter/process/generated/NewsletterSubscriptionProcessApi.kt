@@ -25,10 +25,6 @@ import io.miragon.bpmn.runtime.SequenceFlows
 import io.miragon.bpmn.runtime.TimerEvent
 import io.miragon.bpmn.runtime.TimerType
 import io.miragon.bpmn.runtime.VariableName
-import kotlin.Boolean
-import kotlin.String
-import kotlin.Suppress
-import kotlin.collections.List
 
 object NewsletterSubscriptionProcessApi {
   val PROCESS_ID: ProcessId = ProcessId("newsletter-subscription")
