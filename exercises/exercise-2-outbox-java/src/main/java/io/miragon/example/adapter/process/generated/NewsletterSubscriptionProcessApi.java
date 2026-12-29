@@ -345,10 +345,7 @@ public final class NewsletterSubscriptionProcessApi {
       }
     }
 
-    public static final class StartEventSubmitRegistrationForm extends AbstractFlowNode implements HasSuccessors<StartEventSubmitRegistrationForm.Next>,
-        Event,
-        HasMessage,
-        HasVariables {
+    public static final class StartEventSubmitRegistrationForm extends AbstractFlowNode implements HasSuccessors<StartEventSubmitRegistrationForm.Next>, Event, HasMessage, HasVariables {
       public static final String ELEMENT_ID = "StartEvent_SubmitRegistrationForm";
 
       public static final StartEventSubmitRegistrationForm INSTANCE = new StartEventSubmitRegistrationForm();

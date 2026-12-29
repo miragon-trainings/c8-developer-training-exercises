@@ -24,10 +24,6 @@ import io.miragon.bpmn.runtime.SequenceFlows
 import io.miragon.bpmn.runtime.TimerEvent
 import io.miragon.bpmn.runtime.TimerType
 import io.miragon.bpmn.runtime.VariableName
-import kotlin.Boolean
-import kotlin.String
-import kotlin.Suppress
-import kotlin.collections.List
 
 object BikeSubscriptionSignupProcessApi {
   val PROCESS_ID: ProcessId = ProcessId("bike-subscription-signup")
@@ -358,8 +354,7 @@ object BikeSubscriptionSignupProcessApi {
       id = ElementId(MessageRequestCanceledEvent.ELEMENT_ID),
       elementType = BpmnElementType.BOUNDARY_EVENT,
       name = "Request canceled",
-    ), HasSuccessors<MessageRequestCanceledEvent.Next>, BoundaryEvent<ActivityWaitForPayment>,
-        HasMessage {
+    ), HasSuccessors<MessageRequestCanceledEvent.Next>, BoundaryEvent<ActivityWaitForPayment>, HasMessage {
       override val eventType: BpmnEventType = BpmnEventType.MESSAGE
 
       const val ELEMENT_ID: String = "Message_RequestCanceledEvent"

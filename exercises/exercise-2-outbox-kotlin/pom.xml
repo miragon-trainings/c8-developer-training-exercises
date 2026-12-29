@@ -232,6 +232,7 @@
                 <version>${bpmn-to-code.version}</version>
                 <executions>
                     <execution>
+                        <phase>generate-sources</phase>
                         <goals>
                             <goal>generate-bpmn-api</goal>
                         </goals>

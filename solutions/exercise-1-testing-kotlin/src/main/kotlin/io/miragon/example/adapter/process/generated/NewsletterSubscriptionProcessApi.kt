@@ -25,10 +25,6 @@ import io.miragon.bpmn.runtime.SequenceFlows
 import io.miragon.bpmn.runtime.TimerEvent
 import io.miragon.bpmn.runtime.TimerType
 import io.miragon.bpmn.runtime.VariableName
-import kotlin.Boolean
-import kotlin.String
-import kotlin.Suppress
-import kotlin.collections.List
 
 object NewsletterSubscriptionProcessApi {
   val PROCESS_ID: ProcessId = ProcessId("newsletter-subscription")
@@ -223,8 +219,7 @@ object NewsletterSubscriptionProcessApi {
       id = ElementId(SubProcessConfirmSubscription.ELEMENT_ID),
       elementType = BpmnElementType.SUB_PROCESS,
       name = "Subscription Confirmation",
-    ), HasSuccessors<SubProcessConfirmSubscription.Next>,
-        FlowScope<SubProcessConfirmSubscription.Start> {
+    ), HasSuccessors<SubProcessConfirmSubscription.Next>, FlowScope<SubProcessConfirmSubscription.Start> {
       const val ELEMENT_ID: String = "SubProcess_ConfirmSubscription"
 
       override val next: Next = Next
@@ -252,8 +247,7 @@ object NewsletterSubscriptionProcessApi {
       id = ElementId(TimerAfter3Days.ELEMENT_ID),
       elementType = BpmnElementType.BOUNDARY_EVENT,
       name = "After 3 days",
-    ), HasSuccessors<TimerAfter3Days.Next>, BoundaryEvent<SubProcessConfirmSubscription>,
-        TimerEvent {
+    ), HasSuccessors<TimerAfter3Days.Next>, BoundaryEvent<SubProcessConfirmSubscription>, TimerEvent {
       override val eventType: BpmnEventType = BpmnEventType.TIMER
 
       const val ELEMENT_ID: String = "Timer_After3Days"

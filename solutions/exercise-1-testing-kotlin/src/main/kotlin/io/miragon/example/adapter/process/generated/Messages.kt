@@ -4,8 +4,6 @@
 package io.miragon.example.adapter.process.generated
 
 import io.miragon.bpmn.runtime.MessageName
-import kotlin.Suppress
-import kotlin.collections.List
 
 /**
  * BPMN message names used to correlate messages to running process instances.
