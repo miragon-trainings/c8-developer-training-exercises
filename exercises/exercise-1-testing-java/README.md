@@ -18,8 +18,8 @@ docker-compose up -d
 
 ### 2. Run Tests
 ```bash
-cd exercises/exercise-1-testing-java
-../../gradlew test
+cd ../exercises/exercise-1-testing-java
+../../mvnw test
 ```
 
 You'll see 6 tests failing - your job is to make them pass! ✅

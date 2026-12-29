@@ -20,8 +20,8 @@ docker-compose up -d
 
 ### 2. Run Application
 ```bash
-cd exercises/exercise-2-outbox-java
-../../gradlew bootRun
+cd ../exercises/exercise-2-outbox-java
+../../mvnw spring-boot:run
 ```
 
 App runs on: http://localhost:8081

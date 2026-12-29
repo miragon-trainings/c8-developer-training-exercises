@@ -15,7 +15,7 @@ This is a Camunda 8 Developer Training repository containing hands-on exercises 
 **Individual exercises:**
 - Navigate to specific exercise directory (e.g., `cd exercises/exercise-1-testing-java`)
 - `mvn test` - Run tests for that exercise
-- `mvn spring-boot:run` - Run Spring Boot application (for exercises 2 and 3)
+- `mvn spring-boot:run` - Run Spring Boot application (for exercise 2)
 
 **Solutions:**
 - Reference solutions live in `solutions/` (Maven aggregator, part of the root build), one full module per solved exercise
@@ -39,9 +39,9 @@ This is a Camunda 8 Developer Training repository containing hands-on exercises 
 ## Technology Stack
 
 - Java 21 & Kotlin
-- Spring Boot 3.4.1
-- Camunda 8 (Zeebe 8.8.2)
-- PostgreSQL 17.5 for persistence
+- Spring Boot
+- Camunda 8 (Zeebe)
+- PostgreSQL for persistence
 - H2 for test database
 - Mockito for mocking in tests
 - Maven for build management
@@ -162,7 +162,6 @@ Process interaction abstraction separates BPMN engine details from application l
 
 ## Version Information
 
-- Camunda Platform: 8.8.9
-- Zeebe: 8.8.2
-- Elasticsearch: 8.17.0
-- Camunda Connectors: 8.8.5
+- Libraries (Spring Boot, Camunda, Kotlin, connector SDK): `<properties>` in the `pom.xml` of each module
+- Local stack (Camunda, Connectors, Elasticsearch, PostgreSQL): image tags in `stack/docker-compose.yml`
+- Maven: `.mvn/wrapper/maven-wrapper.properties`
