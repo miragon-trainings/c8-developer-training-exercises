@@ -59,7 +59,7 @@ Exercise 4 also calls a language model; its README names the options.
 
 ## Contributing
 
-Maintainers find the build, the generated process API and the solution conventions in [CLAUDE.md](CLAUDE.md).
+Maintainers find the build, the generated process API and the solution conventions in [AGENTS.md](AGENTS.md).
 
 ## License
 
