@@ -1,7 +1,5 @@
 package io.miragon.example.adapter.out.zeebe
 
-import com.fasterxml.jackson.core.type.TypeReference
-import com.fasterxml.jackson.databind.ObjectMapper
 import io.miragon.example.adapter.out.db.message.MessageStatus
 import io.miragon.example.adapter.out.db.message.ProcessMessageEntity
 import io.miragon.example.adapter.out.db.message.ProcessMessageJpaRepository
@@ -10,6 +8,8 @@ import mu.KotlinLogging
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Component
 import org.springframework.transaction.support.TransactionTemplate
+import tools.jackson.core.type.TypeReference
+import tools.jackson.databind.ObjectMapper
 import java.time.Duration
 
 /**

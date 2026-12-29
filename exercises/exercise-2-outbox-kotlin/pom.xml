@@ -26,7 +26,6 @@
         <zeebe.version>8.10.12</zeebe.version>
         <postgresql.version>42.7.15</postgresql.version>
         <kotlin-logging.version>3.0.5</kotlin-logging.version>
-        <kotlin-jackson.version>2.23.0</kotlin-jackson.version>
         <mockk.version>1.14.12</mockk.version>
         <spring-mockk.version>5.0.1</spring-mockk.version>
         <kotlin-mockito.version>6.4.0</kotlin-mockito.version>
@@ -99,9 +98,8 @@
 
         <!-- Jackson Kotlin Module -->
         <dependency>
-            <groupId>com.fasterxml.jackson.module</groupId>
+            <groupId>tools.jackson.module</groupId>
             <artifactId>jackson-module-kotlin</artifactId>
-            <version>${kotlin-jackson.version}</version>
         </dependency>
 
         <!-- Database -->
