@@ -25,15 +25,30 @@ jobs:
           distribution: 'temurin'
           cache: 'maven'
 
-      # Step 3: Compile the main module
+      # Step 3: Regenerate the process API, so that code using a renamed BPMN element no longer compiles
+      # (one call per module, because a call over several modules only generates the first one)
+      - name: Regenerate Process API
+        run: |
+          for module in \
+            exercises/exercise-1-testing-java \
+            exercises/exercise-1-testing-kotlin \
+            exercises/exercise-2-outbox-java \
+            exercises/exercise-2-outbox-kotlin \
+            solutions/exercise-1-testing-java \
+            solutions/exercise-1-testing-kotlin
+          do
+            ./mvnw -pl "$module" bpmn-to-code:generate-bpmn-api
+          done
+
+      # Step 4: Compile the main module
       - name: Compile Production Code
         run: mvn clean compile
 
-      # Step 4: Compile the test module
+      # Step 5: Compile the test module
       - name: Compile Test Code
         run: mvn test-compile
 
-      # Step 5: Run tests, excluding the ones to fail on purpose
+      # Step 6: Run tests, excluding the ones to fail on purpose
       # (because, for example, they should be implemented by our participants)
       - name: Run Tests (CI Mode)
         run: mvn test -Dtest.profile=ci
