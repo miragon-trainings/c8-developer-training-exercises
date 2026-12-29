@@ -19,6 +19,7 @@ import java.time.Duration;
 import java.util.UUID;
 
 import static io.miragon.example.adapter.process.generated.NewsletterSubscriptionProcessApi.FlowNodes.ActivityAbortRegistration;
+import static io.miragon.example.adapter.process.generated.NewsletterSubscriptionProcessApi.FlowNodes.ActivityConfirmRegistration;
 import static io.miragon.example.adapter.process.generated.NewsletterSubscriptionProcessApi.FlowNodes.ActivitySendConfirmationMail;
 import static io.camunda.process.test.api.assertions.ProcessInstanceSelectors.byKey;
 import static org.mockito.Mockito.*;
@@ -85,15 +86,21 @@ class NewsletterSubscriptionProcessTest {
         // when - start process via message
         long instanceKey = processPort.submitForm(new SubscriptionId(subscriptionId));
 
-        // then - let 3 minutes pass to send mails
+        // then - first mail is sent and the process waits for the confirmation, so its timers are running
+        CamundaAssert.assertThatProcessInstance(byKey(instanceKey))
+            .hasCompletedElement(ActivitySendConfirmationMail.ELEMENT_ID, 1)
+            .hasActiveElement(ActivityConfirmRegistration.ELEMENT_ID, 1);
+
+        // when - let time pass without a confirmation, a reminder is sent every minute
         processTestContext.increaseTime(Duration.ofSeconds(60));
-        CamundaAssert
-            .assertThatProcessInstance(byKey(instanceKey))
-            .hasCompletedElement(ActivitySendConfirmationMail.ELEMENT_ID,1);
+        CamundaAssert.assertThatProcessInstance(byKey(instanceKey))
+            .hasCompletedElement(ActivitySendConfirmationMail.ELEMENT_ID, 2)
+            .hasActiveElement(ActivityConfirmRegistration.ELEMENT_ID, 1);
 
         processTestContext.increaseTime(Duration.ofSeconds(60));
         CamundaAssert.assertThatProcessInstance(byKey(instanceKey))
-            .hasCompletedElement(ActivitySendConfirmationMail.ELEMENT_ID,2);
+            .hasCompletedElement(ActivitySendConfirmationMail.ELEMENT_ID, 3)
+            .hasActiveElement(ActivityConfirmRegistration.ELEMENT_ID, 1);
 
         processTestContext.increaseTime(Duration.ofSeconds(30));
         CamundaAssert.assertThatProcessInstance(byKey(instanceKey))
@@ -101,7 +108,7 @@ class NewsletterSubscriptionProcessTest {
 
         // then - process should abort
         CamundaAssert.assertThatProcessInstance(byKey(instanceKey)).isCompleted();
-        verify(sendConfirmationMailUseCase, times(2)).sendConfirmationMail(new SubscriptionId(subscriptionId));
+        verify(sendConfirmationMailUseCase, times(3)).sendConfirmationMail(new SubscriptionId(subscriptionId));
         verify(abortSubscriptionUseCase).abort(new SubscriptionId(subscriptionId));
         verify(sendWelcomeMailUseCase, never()).sendWelcomeMail(any());
         verifyNoMoreInteractions(sendConfirmationMailUseCase, sendWelcomeMailUseCase, abortSubscriptionUseCase);
