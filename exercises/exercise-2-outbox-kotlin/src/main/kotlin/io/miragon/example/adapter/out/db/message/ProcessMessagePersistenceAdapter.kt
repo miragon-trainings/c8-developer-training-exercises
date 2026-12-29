@@ -1,11 +1,11 @@
 package io.miragon.example.adapter.out.db.message
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import io.miragon.example.adapter.process.generated.Messages.FORM_SUBMITTED
 import io.miragon.example.adapter.process.generated.Messages.SUBSCRIPTION_CONFIRMED
 import io.miragon.example.application.port.out.NewsletterSubscriptionProcess
 import io.miragon.example.domain.SubscriptionId
 import org.springframework.stereotype.Component
+import tools.jackson.databind.ObjectMapper
 
 /**
  * Outbox implementation of NewsletterSubscriptionProcess.

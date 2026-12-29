@@ -15,7 +15,7 @@ This is a Camunda 8 Developer Training repository containing hands-on exercises 
 **Individual exercises:**
 - Navigate to specific exercise directory (e.g., `cd exercises/exercise-1-testing-java`)
 - `mvn test` - Run tests for that exercise
-- `mvn spring-boot:run` - Run Spring Boot application (for exercise 2)
+- `mvn spring-boot:run` - Run Spring Boot application (for exercises 1, 2 and 4; exercise 3 is a connector, its `LocalConnectorRuntime` in `src/test` runs it locally)
 
 **Solutions:**
 - Reference solutions live in `solutions/` (Maven aggregator, part of the root build), one full module per solved exercise
@@ -159,6 +159,7 @@ Process interaction abstraction separates BPMN engine details from application l
 - Process tests using `camunda-process-test-spring` with in-memory engine
 - Use `@SpringBootTest` with H2 database for full integration tests
 - Mock external dependencies (email services, APIs) in tests
+- Every module with an application has one `*StartTest` that loads the full context without a Camunda engine; it runs in CI and must pass on the unsolved exercise
 
 ## Version Information
 
