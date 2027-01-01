@@ -22,8 +22,8 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <spring-boot.version>4.2.0</spring-boot.version>
-        <connectors.version>8.10.9</connectors.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
+        <connectors.version>8.10.12</connectors.version>
         <lombok.version>1.18.48</lombok.version>
         <mockito.version>5.25.0</mockito.version>
         <assertj.version>3.27.7</assertj.version>
@@ -149,7 +149,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.7.0</version>
             </plugin>
 
             <!-- Maven Shade Plugin (Fat JAR) -->
